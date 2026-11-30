@@ -62,7 +62,7 @@ apply_stack() {
     role_flags=(--role-arn "$AWS_CLOUDFORMATION_ROLE_ARN")
   fi
   if [[ $# == 0 ]]; then
-    aw cloudformation create-stack --stack-name "$name" --template-body "file://$root/aws/infra.yaml" \
+    aw cloudformation create-stack --stack-name "$name" --template-body "file://aws/infra.yaml" \
       --capabilities CAPABILITY_IAM --tags "Key=course,Value=day16" "Key=day16_owner,Value=$owner" \
       "${role_flags[@]+"${role_flags[@]}"}" --parameters "ParameterKey=StudentCidr,ParameterValue=$student_cidr"
     aw cloudformation wait stack-create-complete --stack-name "$name"
